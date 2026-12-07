@@ -1,0 +1,21 @@
+# Java / Spring Boot
+**/target/
+**/.idea/
+**/*.iml
+
+# Angular
+**/node_modules/
+**/.angular/
+**/dist/
+
+# IDE
+.vscode/
+
+# Environment and secrets
+**/.env
+**/.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

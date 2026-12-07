@@ -1,0 +1,27 @@
+INSURANCE DATABASE SETUP
+
+Database name: insurance_db
+Database engine: MySQL / InnoDB
+
+Files:
+1. schema.sql - creates the database and all five tables, keys, constraints, indexes, and triggers.
+2. sample.sql - inserts the sample records.
+
+Setup:
+1. Open MySQL Workbench or another MySQL client.
+2. Open and execute schema.sql first.
+3. Open and execute sample.sql second.
+4. Confirm that the five tables exist:
+   customer
+   insurance_product
+   policy
+   claim
+   claim_document
+
+IMPORTANT:
+schema.sql begins with DROP DATABASE IF EXISTS insurance_db.
+Running it will delete and recreate an existing insurance_db database.
+Back up any important data before running it.
+
+Each teammate must configure their own local MySQL username and password.
+Do not share database passwords in this ZIP or in GitHub.
