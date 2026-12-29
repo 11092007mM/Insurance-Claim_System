@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Insurance Products</h3>
+  <a class="btn btn-primary" routerLink="/products/new">+ Add Product</a>
+</div>
+
+<input class="form-control mb-3" placeholder="Search by name, code or type..."
+       (input)="term.set($any($event.target).value)">
+
+@if (message()) { <div class="alert alert-success">{{ message() }}</div> }
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<table class="table table-striped table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>Code</th><th>Name</th><th>Type</th><th>Base Premium</th><th>Status</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (p of filtered(); track p.productId) {
+      <tr>
+        <td>{{ p.productCode }}</td>
+        <td>{{ p.productName }}</td>
+        <td>{{ p.insuranceType }}</td>
+        <td>{{ p.basePremium }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="p.active" [class.bg-secondary]="!p.active">
+            {{ p.active ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <a class="btn btn-sm btn-outline-info me-1" [routerLink]="['/products/edit', p.productId]">Details / Edit</a>
+          <button class="btn btn-sm btn-outline-warning me-1" (click)="toggleActive(p)">
+            {{ p.active ? 'Deactivate' : 'Activate' }}
+          </button>
+          <button class="btn btn-sm btn-outline-danger" (click)="remove(p)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6" class="text-center text-muted">No products found.</td></tr>
+    }
+  </tbody>
+</table>

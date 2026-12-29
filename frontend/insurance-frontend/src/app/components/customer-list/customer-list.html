@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Customers</h3>
+  <a class="btn btn-primary" routerLink="/customers/new">+ Add Customer</a>
+</div>
+
+<div class="input-group mb-3">
+  <input class="form-control" placeholder="Search by name, code..." [formControl]="search" (keyup.enter)="load()">
+  <button class="btn btn-outline-primary" (click)="load()">Search</button>
+  <button class="btn btn-outline-secondary" (click)="clear()">Clear</button>
+</div>
+
+@if (message()) { <div class="alert alert-success">{{ message() }}</div> }
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<table class="table table-striped table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>Code</th><th>Name</th><th>Date of Birth</th><th>Phone</th><th>Email</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of customers(); track c.customerId) {
+      <tr>
+        <td>{{ c.customerCode }}</td>
+        <td>{{ c.fullName }}</td>
+        <td>{{ c.dateOfBirth }}</td>
+        <td>{{ c.phone }}</td>
+        <td>{{ c.email }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-info me-1" [routerLink]="['/customers/edit', c.customerId]">Details / Edit</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="remove(c)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6" class="text-center text-muted">No customers found.</td></tr>
+    }
+  </tbody>
+</table>

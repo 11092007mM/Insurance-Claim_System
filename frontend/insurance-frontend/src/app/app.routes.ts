@@ -1,0 +1,29 @@
+import { Routes } from '@angular/router';
+import { Dashboard } from './components/dashboard/dashboard';
+import { CustomerList } from './components/customer-list/customer-list';
+import { CustomerForm } from './components/customer-form/customer-form';
+import { ProductList } from './components/product-list/product-list';
+import { ProductForm } from './components/product-form/product-form';
+import { PolicyList } from './components/policy-list/policy-list';
+import { PolicyForm } from './components/policy-form/policy-form';
+import { ClaimList } from './components/claim-list/claim-list';
+import { ClaimForm } from './components/claim-form/claim-form';
+import { ClaimDocumentList } from './components/claim-document-list/claim-document-list';
+
+export const routes: Routes = [
+  { path: '', component: Dashboard },
+  { path: 'customers', component: CustomerList },
+  { path: 'customers/new', component: CustomerForm },
+  { path: 'customers/edit/:id', component: CustomerForm },
+  { path: 'products', component: ProductList },
+  { path: 'products/new', component: ProductForm },
+  { path: 'products/edit/:id', component: ProductForm },
+  { path: 'policies', component: PolicyList },
+  { path: 'policies/new', component: PolicyForm },
+  { path: 'policies/edit/:id', component: PolicyForm },
+  { path: 'claims', component: ClaimList },
+  { path: 'claims/new', component: ClaimForm },
+  { path: 'claims/edit/:id', component: ClaimForm },
+  { path: 'claim-documents', component: ClaimDocumentList },
+  { path: '**', redirectTo: '' }
+];

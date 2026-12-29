@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Insurance Admin</a>
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      </li>
+      <li class="nav-item"><a class="nav-link" routerLink="/customers" routerLinkActive="active">Customers</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/policies" routerLinkActive="active">Policies</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/claims" routerLinkActive="active">Claims</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/claim-documents" routerLinkActive="active">Claim Documents</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <router-outlet></router-outlet>
+</div>

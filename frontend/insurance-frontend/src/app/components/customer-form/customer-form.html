@@ -1,0 +1,46 @@
+<h3>{{ id ? 'Customer Details / Edit' : 'Add Customer' }}</h3>
+
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<form [formGroup]="form" (ngSubmit)="save()" class="row g-3" novalidate>
+  <div class="col-md-6">
+    <label class="form-label">Customer Code *</label>
+    <input class="form-control" formControlName="customerCode" [class.is-invalid]="invalid('customerCode')">
+    <div class="invalid-feedback">Customer code is required (max 20 characters).</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Full Name *</label>
+    <input class="form-control" formControlName="fullName" [class.is-invalid]="invalid('fullName')">
+    <div class="invalid-feedback">Full name is required (max 100 characters).</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Date of Birth *</label>
+    <input type="date" class="form-control" formControlName="dateOfBirth" [class.is-invalid]="invalid('dateOfBirth')">
+    <div class="invalid-feedback">Date of birth is required and must be in the past.</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Phone</label>
+    <input class="form-control" formControlName="phone" [class.is-invalid]="invalid('phone')">
+    <div class="invalid-feedback">Phone must be exactly 10 digits.</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input class="form-control" formControlName="email" [class.is-invalid]="invalid('email')">
+    <div class="invalid-feedback">Enter a valid email address.</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Address</label>
+    <input class="form-control" formControlName="address" [class.is-invalid]="invalid('address')">
+    <div class="invalid-feedback">Address must be at most 255 characters.</div>
+  </div>
+
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary me-2">{{ id ? 'Update' : 'Save' }}</button>
+    <a class="btn btn-secondary" routerLink="/customers">Cancel</a>
+  </div>
+</form>
